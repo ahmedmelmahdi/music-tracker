@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Music Tracker Client</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; line-height: 1.35; }
+    header { display:flex; align-items:baseline; justify-content:space-between; gap: 16px; flex-wrap: wrap; }
+    h1 { margin: 0 0 6px 0; font-size: 22px; }
+    .muted { color: #666; font-size: 13px; }
+    .row { display:flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input, button { font-size: 14px; padding: 8px 10px; }
+    input { min-width: 220px; }
+    button { cursor: pointer; }
+    .grid { display:grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
+    @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+    section { border: 1px solid #ddd; border-radius: 10px; padding: 14px; }
+    section h2 { margin: 0 0 10px 0; font-size: 16px; }
+    .actions { display:flex; gap: 8px; flex-wrap: wrap; }
+    pre { background: #0b1020; color: #e6e6e6; padding: 12px; border-radius: 10px; overflow:auto; max-height: 360px; }
+    .ok { color: #1f8a3b; font-weight: 600; }
+    .err { color: #b00020; font-weight: 600; }
+    code { background: #f3f3f3; padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Music Tracker Client (Project 3)</h1>
+      <div class="muted">
+        Calls the <code>GET</code> endpoints from your Project 2 service layer and shows JSON results.
+      </div>
+    </div>
+    <div class="row">
+      <label for="baseUrl" class="muted">API Base URL</label>
+      <input id="baseUrl" value="http://localhost:8080" />
+      <button id="healthBtn">Health</button>
+    </div>
+  </header>
+
+  <div id="status" class="muted" style="margin-top:10px;"></div>
+
+  <div class="grid">
+    <section>
+      <h2>ListeningTracker (trackers table)</h2>
+      <div class="actions">
+        <button data-call="getTrackers">GET /trackers (all)</button>
+        <input id="trackerId" type="number" min="1" placeholder="trackerId (e.g., 1)" />
+        <button data-call="getTrackerById">GET /trackers/{id}</button>
+      </div>
+      <pre id="outTrackers">{}</pre>
+    </section>
+
+    <section>
+      <h2>DailyListeningLog (daily_listening_log table)</h2>
+      <div class="actions">
+        <button data-call="getAllLogs">GET /logs (all)</button>
+        <input id="logId" type="number" min="1" placeholder="dailyLogId (e.g., 1)" />
+        <button data-call="getLogById">GET /logs/{id}</button>
+        <input id="trackerIdForLogs" type="number" min="1" placeholder="trackerId for logs (e.g., 1)" />
+        <button data-call="getLogsByTracker">GET /trackers/{trackerId}/logs (subset)</button>
+      </div>
+      <pre id="outLogs">{}</pre>
+    </section>
+
+    <section>
+      <h2>ListeningSession (listening_session table)</h2>
+      <div class="actions">
+        <button data-call="getAllSessions">GET /sessions (all)</button>
+        <input id="sessionId" type="number" min="1" placeholder="sessionId (e.g., 1)" />
+        <button data-call="getSessionById">GET /sessions/{id}</button>
+        <input id="logIdForSessions" type="number" min="1" placeholder="dailyLogId for sessions (e.g., 1)" />
+        <button data-call="getSessionsByLog">GET /logs/{dailyLogId}/sessions (subset)</button>
+      </div>
+      <pre id="outSessions">{}</pre>
+    </section>
+
+    <section>
+      <h2>Screenshot Checklist</h2>
+      <div class="muted">
+        Take 3–4 screenshots showing these buttons working (JSON returned):
+        <ol>
+          <li><code>Health</code> returns OK</li>
+          <li><code>GET /trackers</code> returns an array</li>
+          <li><code>GET /logs</code> + <code>GET /trackers/{id}/logs</code></li>
+          <li><code>GET /sessions</code> + <code>GET /logs/{id}/sessions</code></li>
+        </ol>
+        If you get <span class="err">CORS</span> errors, re-run Project 2 using the updated code in this zip.
+      </div>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
